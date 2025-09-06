@@ -1,0 +1,57 @@
+{{ define "main" }}
+<article class="post programming-bg">
+  <header class="post-header">
+    <div class="terminal-prompt">
+      <span class="code-decoration">// Reading article:</span>
+    </div>
+    <div class="post-meta">
+      <span class="code-decoration">const article = {</span>
+      <div class="meta-content">
+        <span class="meta-key">date:</span> <time class="post-date">"{{ .Date.Format "2006-01-02" }}"</time>,
+        {{ with .Params.categories }}
+        <span class="meta-key">category:</span> <span class="post-category">"{{ index . 0 }}"</span>,
+        {{ end }}
+        <span class="meta-key">readingTime:</span> <span class="reading-time">{{ .ReadingTime }}</span>
+      </div>
+      <span class="code-decoration">}</span>
+    </div>
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{ if .Params.description }}
+    <p class="post-description"><span class="code-decoration">/*</span> {{ .Params.description }} <span class="code-decoration">*/</span></p>
+    {{ end }}
+    {{ if .Params.featured_image }}
+    <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="post-featured-image">
+    {{ end }}
+  </header>
+  
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+  
+  <footer class="post-footer">
+    {{ if .Params.tags }}
+    <div class="post-tags">
+      <h4>Tags:</h4>
+      {{ range .Params.tags }}
+      <a href="{{ "/tags/" | relURL }}{{ . | urlize }}" class="tag">{{ . }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+    
+    <div class="post-nav">
+      {{ with .PrevInSection }}
+      <a href="{{ .RelPermalink }}" class="post-nav-prev">
+        <span class="post-nav-label">Articolo precedente</span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+      {{ end }}
+      {{ with .NextInSection }}
+      <a href="{{ .RelPermalink }}" class="post-nav-next">
+        <span class="post-nav-label">Prossimo articolo</span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+      {{ end }}
+    </div>
+  </footer>
+</article>
+{{ end }}

@@ -1,0 +1,39 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3 class="footer-title">{{ .Site.Title }}</h3>
+        <p class="footer-description">{{ .Site.Params.description }}</p>
+      </div>
+      
+      <div class="footer-section">
+        <h4 class="footer-subtitle">Links</h4>
+        <ul class="footer-links">
+          {{ range .Site.Menus.main }}
+          <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4 class="footer-subtitle">Seguimi</h4>
+        <div class="footer-social">
+          {{ if .Site.Params.social.github }}
+          <a href="https://github.com/{{ .Site.Params.social.github }}" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+          {{ end }}
+          {{ if .Site.Params.social.twitter }}
+          <a href="https://twitter.com/{{ .Site.Params.social.twitter }}" target="_blank" rel="noopener" aria-label="Twitter">Twitter</a>
+          {{ end }}
+          {{ if .Site.Params.social.linkedin }}
+          <a href="https://linkedin.com/in/{{ .Site.Params.social.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p class="code-decoration">// © {{ now.Format "2006" }} {{ .Site.Params.author }}. All rights reserved.</p>
+      <p class="footer-tech code-decoration">/* Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & code */</p>
+    </div>
+  </div>
+</footer>

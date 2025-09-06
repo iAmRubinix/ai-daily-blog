@@ -1,0 +1,53 @@
+baseURL = 'https://example.org/'
+languageCode = 'it-IT'
+title = 'AI Daily - Tech & Intelligenza Artificiale'
+
+# Theme configuration
+[params]
+  description = "Esplorando l'intelligenza artificiale nella vita quotidiana"
+  author = "Tech Addicted"
+  email = "info@aidaily.tech"
+  
+  # Social links
+  [params.social]
+    github = "yourusername"
+    twitter = "yourusername" 
+    linkedin = "yourusername"
+    email = "info@aidaily.tech"
+
+# Menu configuration
+[menus]
+  [[menus.main]]
+    name = 'Home'
+    pageRef = '/'
+    weight = 10
+
+  [[menus.main]]
+    name = 'Articoli'
+    pageRef = '/posts'
+    weight = 20
+
+  [[menus.main]]
+    name = 'Categorie'
+    pageRef = '/categories'
+    weight = 30
+    
+  [[menus.main]]
+    name = 'Chi Sono'
+    pageRef = '/about'
+    weight = 40
+
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = '0.146.0'
+
+# Markup configuration
+[markup]
+  [markup.highlight]
+    style = 'github'
+    lineNos = true
+    
+[taxonomies]
+  category = "categories"
+  tag = "tags"

@@ -1,0 +1,67 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="hero-content">
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <div class="terminal-controls">
+          <span class="control red"></span>
+          <span class="control yellow"></span>
+          <span class="control green"></span>
+        </div>
+        <div class="terminal-title">~/ai-daily $</div>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-line">
+          <span class="prompt">user@ai-daily:~$</span> <span class="command">cat welcome.md</span>
+        </div>
+        <div class="terminal-output">
+          <h1 class="hero-title"># {{ .Site.Title }}</h1>
+          <p class="hero-subtitle">{{ .Site.Params.description }}</p>
+          <div class="cursor-blink">_</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="recent-posts">
+  <h2 class="section-title">Ultimi Articoli</h2>
+  <div class="posts-grid">
+    {{ range first 6 (where .Site.RegularPages "Type" "in" (slice "posts" "post")) }}
+      <article class="post-card">
+        <div class="post-card-header">
+          {{ if .Params.featured_image }}
+          <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="post-card-image">
+          {{ end }}
+        </div>
+        <div class="post-card-content">
+          <div class="post-meta">
+            <time class="post-date">{{ .Date.Format "2 January 2006" }}</time>
+            {{ with .Params.categories }}
+            <span class="post-category">{{ index . 0 }}</span>
+            {{ end }}
+          </div>
+          <h3 class="post-card-title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </h3>
+          <p class="post-card-summary">{{ .Summary }}</p>
+          <div class="post-card-footer">
+            <a href="{{ .RelPermalink }}" class="read-more">Leggi di più</a>
+            <div class="post-tags">
+              {{ with .Params.tags }}
+              {{ range first 3 . }}
+              <span class="tag">{{ . }}</span>
+              {{ end }}
+              {{ end }}
+            </div>
+          </div>
+        </div>
+      </article>
+    {{ end }}
+  </div>
+  
+  <div class="view-all">
+    <a href="/posts/" class="btn btn-outline">Vedi tutti gli articoli</a>
+  </div>
+</section>
+{{ end }}

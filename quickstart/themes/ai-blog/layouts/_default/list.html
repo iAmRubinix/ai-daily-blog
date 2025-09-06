@@ -1,0 +1,59 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ if .Params.description }}
+  <p class="page-description">{{ .Params.description }}</p>
+  {{ end }}
+</header>
+
+<section class="posts-list">
+  {{ range .Pages }}
+  <article class="post-list-item">
+    <div class="post-list-content">
+      <div class="post-meta">
+        <time class="post-date">{{ .Date.Format "2 January 2006" }}</time>
+        {{ with .Params.categories }}
+        <span class="post-category">{{ index . 0 }}</span>
+        {{ end }}
+        <span class="reading-time">{{ .ReadingTime }} min</span>
+      </div>
+      <h2 class="post-list-title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </h2>
+      <p class="post-list-summary">{{ .Summary }}</p>
+      <div class="post-list-footer">
+        <a href="{{ .RelPermalink }}" class="read-more">Leggi di più</a>
+        <div class="post-tags">
+          {{ with .Params.tags }}
+          {{ range first 3 . }}
+          <span class="tag">{{ . }}</span>
+          {{ end }}
+          {{ end }}
+        </div>
+      </div>
+    </div>
+    {{ if .Params.featured_image }}
+    <div class="post-list-image">
+      <img src="{{ .Params.featured_image }}" alt="{{ .Title }}">
+    </div>
+    {{ end }}
+  </article>
+  {{ end }}
+</section>
+
+{{ if .Paginator }}
+<nav class="pagination">
+  {{ if .Paginator.HasPrev }}
+  <a href="{{ .Paginator.Prev.URL }}" class="pagination-prev">← Precedenti</a>
+  {{ end }}
+  
+  <span class="pagination-info">
+    Pagina {{ .Paginator.PageNumber }} di {{ .Paginator.TotalPages }}
+  </span>
+  
+  {{ if .Paginator.HasNext }}
+  <a href="{{ .Paginator.Next.URL }}" class="pagination-next">Successivi →</a>
+  {{ end }}
+</nav>
+{{ end }}
+{{ end }}

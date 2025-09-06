@@ -1,0 +1,14 @@
+# Theme metadata
+name = "AI Blog"
+license = "MIT"
+licenselink = "https://opensource.org/licenses/MIT"
+description = "A modern, minimal Hugo theme for AI and tech blogs with Material Design and dark/light mode"
+homepage = "https://github.com/yourname/ai-blog-theme"
+demosite = "https://ai-blog-demo.netlify.app"
+tags = ["blog", "ai", "tech", "material-design", "minimal", "dark-mode"]
+features = ["blog", "responsive", "material-design", "dark-mode", "minimal"]
+min_version = "0.146.0"
+
+[author]
+  name = "Claude AI"
+  homepage = "https://claude.ai"

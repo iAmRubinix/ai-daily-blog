@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Etica on AI Daily - Tech &amp; Intelligenza Artificiale</title>
+    <link>http://localhost:1313/categories/etica/</link>
+    <description>Recent content in Etica on AI Daily - Tech &amp; Intelligenza Artificiale</description>
+    <generator>Hugo</generator>
+    <language>it-IT</language>
+    <lastBuildDate>Fri, 05 Jan 2024 09:15:00 +0200</lastBuildDate>
+    <atom:link href="http://localhost:1313/categories/etica/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Etica dell&#39;IA: Navigare le Sfide Morali dell&#39;Intelligenza Artificiale</title>
+      <link>http://localhost:1313/posts/etica-intelligenza-artificiale/</link>
+      <pubDate>Fri, 05 Jan 2024 09:15:00 +0200</pubDate>
+      <guid>http://localhost:1313/posts/etica-intelligenza-artificiale/</guid>
+      <description>&lt;p&gt;L&amp;rsquo;intelligenza artificiale rappresenta una delle più grandi rivoluzioni tecnologiche della nostra epoca, ma con grandi poteri vengono grandi responsabilità. È tempo di affrontare seriamente le implicazioni etiche di questa tecnologia.&lt;/p&gt;&#xA;&lt;h2 id=&#34;le-grandi-questioni-etiche-dellia&#34;&gt;Le Grandi Questioni Etiche dell&amp;rsquo;IA&lt;/h2&gt;&#xA;&lt;h3 id=&#34;1-bias-e-discriminazione-algoritmica&#34;&gt;1. Bias e Discriminazione Algoritmica&lt;/h3&gt;&#xA;&lt;p&gt;Gli algoritmi di IA possono perpetuare e amplificare pregiudizi esistenti:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Bias nei dati&lt;/strong&gt;: Se i dati di training contengono pregiudizi, l&amp;rsquo;IA li replicherà&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Rappresentazione&lt;/strong&gt;: Gruppi sottorappresentati nei dati possono essere penalizzati&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Feedback loops&lt;/strong&gt;: I bias possono autoalimentarsi nel tempo&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;&lt;strong&gt;Esempio pratico&lt;/strong&gt;: Sistemi di recruiting che discriminano candidate donne perché addestrati su dati storici dove gli uomini erano favoriti.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

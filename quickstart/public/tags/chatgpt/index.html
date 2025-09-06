@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="it-IT" dir="ltr">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="">
+<title>ChatGPT - AI Daily - Tech &amp; Intelligenza Artificiale</title>
+
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+
+<link rel="stylesheet" href="/css/main.min.css">
+
+
+<script>
+  
+  const theme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+</script>
+
+
+<meta name="author" content="Tech Addicted">
+<meta property="og:title" content="ChatGPT">
+<meta property="og:description" content="">
+<meta property="og:type" content="article">
+<meta property="og:url" content="http://localhost:1313/tags/chatgpt/">
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ChatGPT">
+<meta name="twitter:description" content="">
+</head>
+<body>
+  <header class="header" role="banner">
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-brand">
+        <a href="/" class="brand-link">
+          <span class="brand-icon">&lt;AI/&gt;</span>
+          <span class="brand-text">AI Daily - Tech &amp; Intelligenza Artificiale</span>
+        </a>
+      </div>
+      
+      <div class="navbar-menu">
+        <ul class="navbar-nav">
+          
+          <li class="nav-item">
+            <a href="/" class="nav-link ">
+              Home
+            </a>
+          </li>
+          
+          <li class="nav-item">
+            <a href="/posts/" class="nav-link ">
+              Articoli
+            </a>
+          </li>
+          
+          <li class="nav-item">
+            <a href="/categories/" class="nav-link ">
+              Categorie
+            </a>
+          </li>
+          
+          <li class="nav-item">
+            <a href="/about/" class="nav-link ">
+              Chi Sono
+            </a>
+          </li>
+          
+        </ul>
+        
+        <div class="navbar-actions">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">
+            <span class="material-icons light-icon">light_mode</span>
+            <span class="material-icons dark-icon">dark_mode</span>
+          </button>
+          
+          
+          <div class="social-links">
+            
+            <a href="https://github.com/techaddicted" class="social-link" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg class="social-icon" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+            
+            
+            <a href="https://twitter.com/aidaily_tech" class="social-link" target="_blank" rel="noopener" aria-label="Twitter">
+              <svg class="social-icon" viewBox="0 0 24 24">
+                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+              </svg>
+            </a>
+            
+          </div>
+          
+        </div>
+      </div>
+      
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu mobile">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+</header>
+  <main class="main-content">
+    <div class="container">
+      
+<header class="page-header">
+  <h1 class="page-title">ChatGPT</h1>
+  
+</header>
+
+<section class="posts-list">
+  
+  <article class="post-list-item">
+    <div class="post-list-content">
+      <div class="post-meta">
+        <time class="post-date">10 January 2024</time>
+        
+        <span class="post-category">Produttività</span>
+        
+        <span class="reading-time">2 min</span>
+      </div>
+      <h2 class="post-list-title">
+        <a href="/posts/chatgpt-produttivita/">ChatGPT e Produttività: 10 Modi per Ottimizzare il Tuo Workflow</a>
+      </h2>
+      <p class="post-list-summary"><p>ChatGPT ha rivoluzionato il modo in cui possiamo approcciarci al lavoro quotidiano. Non si tratta solo di fare domande, ma di integrare intelligentemente l&rsquo;AI nel nostro workflow per massimizzare l&rsquo;efficienza.</p>
+<h2 id="1-scrittura-e-correzione-di-testi">1. Scrittura e Correzione di Testi</h2>
+<p>ChatGPT può aiutarti a:</p>
+<ul>
+<li><strong>Correggere grammatica e stile</strong> di email e documenti</li>
+<li><strong>Riscrivere testi</strong> per renderli più chiari o professionali</li>
+<li><strong>Creare outline</strong> per presentazioni e rapporti</li>
+</ul>
+<pre tabindex="0"><code class="language-prompt" data-lang="prompt">&#34;Riscrivi questa email in tono più professionale: [inserisci testo]&#34;
+</code></pre><h2 id="2-brainstorming-e-generazione-di-idee">2. Brainstorming e Generazione di Idee</h2>
+<p>Utilizza ChatGPT per:</p></p>
+      <div class="post-list-footer">
+        <a href="/posts/chatgpt-produttivita/" class="read-more">Leggi di più</a>
+        <div class="post-tags">
+          
+          
+          <span class="tag">ChatGPT</span>
+          
+          <span class="tag">produttività</span>
+          
+          <span class="tag">workflow</span>
+          
+          
+        </div>
+      </div>
+    </div>
+    
+    <div class="post-list-image">
+      <img src="/images/chatgpt-productivity.jpg" alt="ChatGPT e Produttività: 10 Modi per Ottimizzare il Tuo Workflow">
+    </div>
+    
+  </article>
+  
+</section>
+
+
+<nav class="pagination">
+  
+  
+  <span class="pagination-info">
+    Pagina 1 di 1
+  </span>
+  
+  
+</nav>
+
+
+    </div>
+  </main>
+  <footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3 class="footer-title">AI Daily - Tech &amp; Intelligenza Artificiale</h3>
+        <p class="footer-description">Esplorando l&#39;intelligenza artificiale nella vita quotidiana</p>
+      </div>
+      
+      <div class="footer-section">
+        <h4 class="footer-subtitle">Links</h4>
+        <ul class="footer-links">
+          
+          <li><a href="/">Home</a></li>
+          
+          <li><a href="/posts/">Articoli</a></li>
+          
+          <li><a href="/categories/">Categorie</a></li>
+          
+          <li><a href="/about/">Chi Sono</a></li>
+          
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4 class="footer-subtitle">Seguimi</h4>
+        <div class="footer-social">
+          
+          <a href="https://github.com/techaddicted" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+          
+          
+          <a href="https://twitter.com/aidaily_tech" target="_blank" rel="noopener" aria-label="Twitter">Twitter</a>
+          
+          
+          <a href="https://linkedin.com/in/techaddicted" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+          
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p class="code-decoration">// © 2025 Tech Addicted. All rights reserved.</p>
+      <p class="footer-tech code-decoration">/* Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & code */</p>
+    </div>
+  </div>
+</footer>
+  
+<script src="/js/main.min.js"></script>
+</body>
+</html>
