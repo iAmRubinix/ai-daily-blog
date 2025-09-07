@@ -35,6 +35,154 @@ class ThemeManager {
   }
 }
 
+// Arcade Menu functionality
+class ArcadeMenu {
+  constructor() {
+    console.log('ArcadeMenu: initializing');
+    this.isOpen = false;
+    this.bindEvents();
+    this.initSoundEffects();
+  }
+
+  initSoundEffects() {
+    // Create audio context for retro beeps (Web Audio API)
+    try {
+      this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    } catch (e) {
+      console.log('Web Audio API not supported');
+    }
+  }
+
+  playBeep(frequency = 800, duration = 100) {
+    if (!this.audioContext) return;
+    
+    const oscillator = this.audioContext.createOscillator();
+    const gainNode = this.audioContext.createGain();
+    
+    oscillator.connect(gainNode);
+    gainNode.connect(this.audioContext.destination);
+    
+    oscillator.frequency.value = frequency;
+    oscillator.type = 'square';
+    
+    gainNode.gain.setValueAtTime(0.1, this.audioContext.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, this.audioContext.currentTime + duration / 1000);
+    
+    oscillator.start();
+    oscillator.stop(this.audioContext.currentTime + duration / 1000);
+  }
+
+  open() {
+    this.isOpen = true;
+    const overlay = document.getElementById('arcade-overlay');
+    if (overlay) {
+      overlay.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      this.playBeep(1200, 150); // High pitched open sound
+    }
+  }
+
+  close() {
+    this.isOpen = false;
+    const overlay = document.getElementById('arcade-overlay');
+    if (overlay) {
+      overlay.classList.remove('show');
+      document.body.style.overflow = '';
+      this.playBeep(600, 100); // Lower pitched close sound
+    }
+  }
+
+  toggle() {
+    if (this.isOpen) {
+      this.close();
+    } else {
+      this.open();
+    }
+  }
+
+  bindEvents() {
+    // Toggle button
+    const toggle = document.getElementById('arcade-toggle');
+    console.log('ArcadeMenu: toggle button found:', toggle);
+    if (toggle) {
+      toggle.addEventListener('click', (e) => {
+        console.log('ArcadeMenu: toggle clicked');
+        e.preventDefault();
+        e.stopPropagation();
+        this.toggle();
+      });
+    }
+
+    // Close button
+    const closeBtn = document.getElementById('arcade-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.close();
+      });
+    }
+
+    // Close on overlay click (outside content)
+    const overlay = document.getElementById('arcade-overlay');
+    if (overlay) {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          this.close();
+        }
+      });
+    }
+
+    // Close on Q key
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'q' || e.key === 'Q') && this.isOpen) {
+        this.close();
+      }
+    });
+
+    // Add sound effects to arcade links
+    const arcadeLinks = document.querySelectorAll('.arcade-link');
+    arcadeLinks.forEach(link => {
+      link.addEventListener('mouseenter', () => {
+        this.playBeep(400, 50); // Subtle hover beep
+      });
+      
+      link.addEventListener('click', () => {
+        this.playBeep(1000, 120); // Click confirmation beep
+      });
+    });
+
+    // Konami Code easter egg
+    let konamiCode = [];
+    const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+    
+    document.addEventListener('keydown', (e) => {
+      konamiCode.push(e.code);
+      
+      if (konamiCode.length > konamiSequence.length) {
+        konamiCode.shift();
+      }
+      
+      if (JSON.stringify(konamiCode) === JSON.stringify(konamiSequence)) {
+        this.activateKonamiMode();
+        konamiCode = [];
+      }
+    });
+  }
+
+  activateKonamiMode() {
+    // Easter egg: extra glitch effect
+    const glitchText = document.querySelector('.glitch-text');
+    if (glitchText) {
+      glitchText.style.animation = 'glitch 0.1s infinite, rainbow 2s infinite';
+      this.playBeep(2000, 300);
+      
+      setTimeout(() => {
+        glitchText.style.animation = 'glitch 3s infinite';
+      }, 3000);
+    }
+  }
+}
+
 // Mobile menu functionality
 class MobileMenu {
   constructor() {
@@ -226,6 +374,7 @@ class CodeCopy {
 // Initialize all functionality when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
   new ThemeManager();
+  new ArcadeMenu();
   new MobileMenu();
   new ReadingProgress();
   new SmoothScroll();

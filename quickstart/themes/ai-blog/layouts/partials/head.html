@@ -6,24 +6,116 @@
 <!-- Favicon -->
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 
-<!-- Material Design Icons -->
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-
-<!-- Google Fonts -->
+<!-- Preconnect to external domains -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-<!-- CSS -->
+<!-- Preload critical resources -->
 {{ $css := resources.Get "css/main.css" | resources.Minify }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<link rel="preload" href="{{ $css.RelPermalink }}" as="style">
+{{ $js := resources.Get "js/main.js" | resources.Minify }}
+<link rel="preload" href="{{ $js.RelPermalink }}" as="script">
 
-<!-- Theme detection script -->
-<script>
-  // Check for saved theme preference or default to light mode
-  const theme = localStorage.getItem('theme') || 'light';
-  document.documentElement.setAttribute('data-theme', theme);
-</script>
+<!-- Critical CSS inline -->
+<style>
+/* Critical above-the-fold styles */
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --secondary: #06b6d4;
+  --surface: #ffffff;
+  --surface-variant: #f8fafc;
+  --surface-elevated: #ffffff;
+  --background: #ffffff;
+  --on-primary: #ffffff;
+  --on-surface: #0f172a;
+  --on-surface-variant: #64748b;
+  --outline: #e2e8f0;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-elevated: rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] {
+  --primary: #818cf8;
+  --primary-dark: #6366f1;
+  --secondary: #22d3ee;
+  --surface: #1e293b;
+  --surface-variant: #334155;
+  --surface-elevated: #475569;
+  --background: #0f172a;
+  --on-primary: #000000;
+  --on-surface: #f1f5f9;
+  --on-surface-variant: #94a3b8;
+  --outline: #475569;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --shadow-elevated: rgba(0, 0, 0, 0.4);
+}
+
+body {
+  font-family: 'Courier New', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  line-height: 1.6;
+  color: var(--on-surface);
+  background-color: var(--background);
+  margin: 0;
+  padding: 0;
+}
+
+/* Font-face with fallbacks will be replaced when web fonts load */
+.fonts-loaded body {
+  font-family: 'Fira Code', 'JetBrains Mono', 'Courier New', monospace;
+}
+
+.header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--outline);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  padding: 1rem 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+</style>
+
+<!-- Load fonts with optimal strategy and font-display -->
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'; this.onload=null;">
+<noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</noscript>
+
+<!-- Font fallback CSS -->
+<style>
+@font-face {
+  font-family: 'Fira Code';
+  font-display: swap;
+  src: local('Fira Code'), local('FiraCode-Regular');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-display: swap;
+  src: local('JetBrains Mono'), local('JetBrainsMono-Regular');
+}
+</style>
+
+<!-- Material Design Icons - deferred -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</noscript>
+
+<!-- Main CSS - deferred -->
+{{ $css := resources.Get "css/main.css" | resources.Minify }}
+<link rel="preload" href="{{ $css.RelPermalink }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{{ $css.RelPermalink }}"></noscript>
+
+<!-- Theme detection moved to scripts.html for better performance -->
 
 <!-- Meta tags -->
 <meta name="author" content="{{ .Site.Params.author }}">

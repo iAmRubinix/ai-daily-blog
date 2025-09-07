@@ -1,2 +1,13 @@
+<!-- Load JavaScript synchronously for debugging -->
 {{ $js := resources.Get "js/main.js" | resources.Minify }}
+<script>
+// Inline critical JavaScript for immediate execution
+(function() {
+  // Theme detection (moved from main.js for faster execution)
+  const theme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+
+<!-- Load main JavaScript directly -->
 <script src="{{ $js.RelPermalink }}"></script>

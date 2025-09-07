@@ -1,7 +1,7 @@
 +++
 title = "ChatGPT e Produttività: 10 Modi per Ottimizzare il Tuo Workflow"
 date = 2024-01-10T14:30:00+02:00
-draft = false
+draft = true
 description = "Guida pratica per integrare ChatGPT nel tuo flusso di lavoro quotidiano e aumentare la produttività."
 featured_image = "/images/chatgpt-productivity.jpg"
 categories = ["Produttività"]

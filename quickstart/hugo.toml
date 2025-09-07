@@ -1,6 +1,6 @@
 baseURL = 'https://example.org/'
 languageCode = 'it-IT'
-title = 'AI Daily - Tech & Intelligenza Artificiale'
+title = 'AI Daily - Tech by Rubinix'
 theme = 'ai-blog'
 
 # Theme configuration
@@ -8,13 +8,13 @@ theme = 'ai-blog'
   description = "Esplorando l'intelligenza artificiale nella vita quotidiana"
   author = "Tech Addicted"
   email = "info@aidaily.tech"
-  
+
   # Social links
   [params.social]
-    github = "techaddicted"
-    twitter = "aidaily_tech" 
-    linkedin = "techaddicted"
-    email = "info@aidaily.tech"
+    github = "iAmRubinix"
+    twitter = "RubiniX"
+    linkedin = "riccardo-rubini-12565843"
+    email = "info@rubinix.tech"
 
 # Menu configuration
 [menus]
@@ -32,7 +32,7 @@ theme = 'ai-blog'
     name = 'Categorie'
     pageRef = '/categories'
     weight = 30
-    
+
   [[menus.main]]
     name = 'Chi Sono'
     pageRef = '/about'
@@ -43,7 +43,7 @@ theme = 'ai-blog'
   [markup.highlight]
     style = 'github'
     lineNos = true
-    
+
 [taxonomies]
   category = "categories"
   tag = "tags"

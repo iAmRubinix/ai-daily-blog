@@ -142,12 +142,22 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 2rem;
+  margin-left: auto;
 }
 
 .navbar-nav {
   display: flex;
   list-style: none;
   gap: 1.5rem;
+}
+
+.navbar-nav-primary {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
 }
 
 .nav-link {
@@ -168,6 +178,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 1rem;
+  flex-shrink: 0;
 }
 
 /* Theme toggle */
@@ -195,14 +206,9 @@ a:hover {
   display: none;
 }
 
-/* Social links */
-.social-links {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.social-link {
-  display: flex;
+/* GitHub Link */
+.github-link {
+  display: flex !important;
   align-items: center;
   justify-content: center;
   width: 40px;
@@ -210,11 +216,431 @@ a:hover {
   border-radius: 50%;
   color: var(--on-surface-variant);
   transition: all 0.2s ease;
+  flex-shrink: 0;
 }
 
-.social-link:hover {
+.github-link:hover {
   background-color: rgba(99, 102, 241, 0.1);
   color: var(--primary);
+}
+
+/* Arcade Menu Toggle */
+.arcade-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.arcade-toggle {
+  background: none;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--primary);
+  font-family: 'Fira Code', monospace;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+}
+
+.arcade-toggle:hover {
+  background-color: rgba(99, 102, 241, 0.1);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+  transform: scale(1.05);
+}
+
+.arcade-icon {
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* Arcade Overlay - Fullscreen */
+.arcade-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  z-index: 9999;
+  display: none;
+  overflow: hidden;
+}
+
+.arcade-overlay.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: arcadeBootup 0.8s ease-out;
+}
+
+@keyframes arcadeBootup {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Modern Screen Effect */
+.crt-screen {
+  width: 90vw;
+  height: 85vh;
+  max-width: 1200px;
+  background: linear-gradient(135deg, 
+    var(--surface-elevated) 0%, 
+    rgba(15, 23, 42, 0.95) 100%);
+  border: 2px solid var(--outline);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 24px 64px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+}
+
+.crt-content {
+  padding: 3rem;
+  height: 100%;
+  color: var(--on-surface);
+  font-family: 'Fira Code', monospace;
+  overflow-y: auto;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Arcade Header */
+.arcade-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 3rem;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 1rem;
+}
+
+.arcade-title {
+  text-align: left;
+}
+
+.glitch-text {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--on-surface);
+  text-shadow: 
+    1px 1px 0px var(--primary),
+    -1px -1px 0px var(--secondary);
+  animation: glitch 5s infinite;
+}
+
+@keyframes glitch {
+  0%, 95%, 100% {
+    text-shadow: 
+      1px 1px 0px var(--primary),
+      -1px -1px 0px var(--secondary);
+  }
+  97% {
+    text-shadow: 
+      2px 2px 0px var(--primary),
+      -2px -2px 0px var(--secondary);
+  }
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--on-surface-variant);
+  margin-top: 0.5rem;
+  letter-spacing: 2px;
+  opacity: 0.8;
+}
+
+.arcade-close {
+  background: var(--surface-elevated);
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Fira Code', monospace;
+  opacity: 1;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.arcade-close:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+  opacity: 1;
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 4px 16px var(--shadow-elevated);
+}
+
+/* Menu Grid */
+.arcade-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 3rem;
+  flex: 1;
+  align-content: start;
+}
+
+.menu-section {
+  border: 1px solid var(--outline);
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: rgba(99, 102, 241, 0.03);
+  backdrop-filter: blur(10px);
+}
+
+.section-title {
+  color: var(--primary);
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  text-shadow: none;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.menu-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* Modern Arcade Links */
+.arcade-link {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  color: var(--on-surface);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  text-transform: none;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+}
+
+.arcade-link:hover {
+  color: var(--on-primary);
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.25);
+  transform: translateX(8px);
+  opacity: 1;
+}
+
+.arcade-link.active {
+  color: var(--primary);
+  background: rgba(99, 102, 241, 0.1);
+  border-color: var(--primary);
+  opacity: 1;
+}
+
+.link-prefix,
+.link-suffix {
+  font-size: 1.3rem;
+  transition: all 0.3s ease;
+}
+
+.arcade-link:hover .link-prefix {
+  animation: subtleBounceRight 1s ease-in-out infinite;
+}
+
+.arcade-link:hover .link-suffix {
+  animation: subtleBounceLeft 1s ease-in-out infinite;
+}
+
+@keyframes subtleBounceRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+
+@keyframes subtleBounceLeft {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-3px); }
+}
+
+.link-text {
+  flex: 1;
+  text-align: center;
+  margin: 0 1rem;
+}
+
+/* Footer */
+.arcade-footer {
+  border-top: 1px solid var(--outline);
+  padding-top: 1.5rem;
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.status-text {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.blink {
+  animation: blink 2s infinite;
+  color: var(--primary);
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.instructions {
+  color: var(--on-surface);
+  font-size: 1rem;
+  opacity: 0.9;
+  font-weight: 500;
+  background: rgba(99, 102, 241, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  border: 1px solid var(--primary);
+}
+
+/* Subtle Screen Effects */
+.scanlines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(99, 102, 241, 0.01) 3px,
+    rgba(99, 102, 241, 0.01) 6px
+  );
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.3;
+}
+
+.screen-distortion {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 70%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+  animation: distortion 12s infinite;
+}
+
+@keyframes distortion {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.001); }
+}
+
+/* Subtle rainbow animation for Konami code easter egg */
+@keyframes rainbow {
+  0% { color: var(--primary); }
+  20% { color: #f59e0b; }
+  40% { color: #10b981; }
+  60% { color: #06b6d4; }
+  80% { color: #8b5cf6; }
+  100% { color: var(--primary); }
+}
+
+/* Mobile responsiveness for arcade menu */
+@media (max-width: 768px) {
+  .crt-screen {
+    width: 95vw;
+    height: 90vh;
+  }
+  
+  .crt-content {
+    padding: 2rem 1.5rem;
+    gap: 1.5rem;
+  }
+  
+  .glitch-text {
+    font-size: 2rem;
+  }
+  
+  .arcade-menu-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .menu-section {
+    padding: 1rem;
+  }
+  
+  .arcade-link {
+    font-size: 1rem;
+    padding: 0.8rem 1rem;
+  }
+  
+  .arcade-footer {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .glitch-text {
+    font-size: 1.5rem;
+  }
+  
+  .arcade-header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .arcade-close {
+    align-self: center;
+  }
 }
 
 .social-icon {
@@ -480,15 +906,25 @@ a:hover {
 }
 
 .post-date {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
+  color: var(--on-surface-variant);
+  font-family: 'Fira Code', monospace;
 }
 
 .post-category {
-  color: #68d391;
+  color: var(--secondary);
   font-weight: 500;
   font-family: 'Fira Code', monospace;
+}
+
+.reading-time {
+  color: var(--on-surface-variant);
+  font-family: 'Fira Code', monospace;
+}
+
+.reading-time::after {
+  content: ' min';
+  color: var(--on-surface-variant);
+  font-size: 0.9em;
 }
 
 .post-card-title {
@@ -679,9 +1115,140 @@ a:hover {
   opacity: 0.7;
 }
 
-.post-content pre code {
-  background: none;
-  padding: 0;
+.post-content pre code,
+.post-content pre code *,
+.post-content pre .chroma .k,
+.post-content pre .chroma .kc,
+.post-content pre .chroma .kd,
+.post-content pre .chroma .kn,
+.post-content pre .chroma .kp,
+.post-content pre .chroma .kr,
+.post-content pre .chroma .kt,
+.post-content pre .chroma .n,
+.post-content pre .chroma .na,
+.post-content pre .chroma .nb,
+.post-content pre .chroma .nc,
+.post-content pre .chroma .no,
+.post-content pre .chroma .nd,
+.post-content pre .chroma .ni,
+.post-content pre .chroma .ne,
+.post-content pre .chroma .nf,
+.post-content pre .chroma .nl,
+.post-content pre .chroma .nn,
+.post-content pre .chroma .nt,
+.post-content pre .chroma .nv,
+.post-content pre .chroma .s,
+.post-content pre .chroma .sa,
+.post-content pre .chroma .sb,
+.post-content pre .chroma .sc,
+.post-content pre .chroma .dl,
+.post-content pre .chroma .sd,
+.post-content pre .chroma .s2,
+.post-content pre .chroma .se,
+.post-content pre .chroma .sh,
+.post-content pre .chroma .si,
+.post-content pre .chroma .sx,
+.post-content pre .chroma .sr,
+.post-content pre .chroma .s1,
+.post-content pre .chroma .ss,
+.post-content pre .chroma .m,
+.post-content pre .chroma .mb,
+.post-content pre .chroma .mf,
+.post-content pre .chroma .mh,
+.post-content pre .chroma .mi,
+.post-content pre .chroma .il,
+.post-content pre .chroma .mo,
+.post-content pre .chroma .o,
+.post-content pre .chroma .ow,
+.post-content pre .chroma .p,
+.post-content pre .chroma .c,
+.post-content pre .chroma .ch,
+.post-content pre .chroma .cm,
+.post-content pre .chroma .c1,
+.post-content pre .chroma .cs,
+.post-content pre .chroma .cp,
+.post-content pre .chroma .cpf {
+  background: none !important;
+  padding: 0 !important;
+  color: #e2e8f0 !important;
+}
+
+.post-content pre code::before {
+  display: none;
+}
+
+/* Ensure code blocks have proper colors in both themes */
+[data-theme="dark"] .post-content pre {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f1f5f9;
+  border: 1px solid rgba(129, 140, 248, 0.2);
+}
+
+[data-theme="dark"] .post-content pre code,
+[data-theme="dark"] .post-content pre code *,
+[data-theme="dark"] .post-content pre .chroma .k,
+[data-theme="dark"] .post-content pre .chroma .kc,
+[data-theme="dark"] .post-content pre .chroma .kd,
+[data-theme="dark"] .post-content pre .chroma .kn,
+[data-theme="dark"] .post-content pre .chroma .kp,
+[data-theme="dark"] .post-content pre .chroma .kr,
+[data-theme="dark"] .post-content pre .chroma .kt,
+[data-theme="dark"] .post-content pre .chroma .n,
+[data-theme="dark"] .post-content pre .chroma .na,
+[data-theme="dark"] .post-content pre .chroma .nb,
+[data-theme="dark"] .post-content pre .chroma .nc,
+[data-theme="dark"] .post-content pre .chroma .no,
+[data-theme="dark"] .post-content pre .chroma .nd,
+[data-theme="dark"] .post-content pre .chroma .ni,
+[data-theme="dark"] .post-content pre .chroma .ne,
+[data-theme="dark"] .post-content pre .chroma .nf,
+[data-theme="dark"] .post-content pre .chroma .nl,
+[data-theme="dark"] .post-content pre .chroma .nn,
+[data-theme="dark"] .post-content pre .chroma .nt,
+[data-theme="dark"] .post-content pre .chroma .nv,
+[data-theme="dark"] .post-content pre .chroma .s,
+[data-theme="dark"] .post-content pre .chroma .sa,
+[data-theme="dark"] .post-content pre .chroma .sb,
+[data-theme="dark"] .post-content pre .chroma .sc,
+[data-theme="dark"] .post-content pre .chroma .dl,
+[data-theme="dark"] .post-content pre .chroma .sd,
+[data-theme="dark"] .post-content pre .chroma .s2,
+[data-theme="dark"] .post-content pre .chroma .se,
+[data-theme="dark"] .post-content pre .chroma .sh,
+[data-theme="dark"] .post-content pre .chroma .si,
+[data-theme="dark"] .post-content pre .chroma .sx,
+[data-theme="dark"] .post-content pre .chroma .sr,
+[data-theme="dark"] .post-content pre .chroma .s1,
+[data-theme="dark"] .post-content pre .chroma .ss,
+[data-theme="dark"] .post-content pre .chroma .m,
+[data-theme="dark"] .post-content pre .chroma .mb,
+[data-theme="dark"] .post-content pre .chroma .mf,
+[data-theme="dark"] .post-content pre .chroma .mh,
+[data-theme="dark"] .post-content pre .chroma .mi,
+[data-theme="dark"] .post-content pre .chroma .il,
+[data-theme="dark"] .post-content pre .chroma .mo,
+[data-theme="dark"] .post-content pre .chroma .o,
+[data-theme="dark"] .post-content pre .chroma .ow,
+[data-theme="dark"] .post-content pre .chroma .p,
+[data-theme="dark"] .post-content pre .chroma .c,
+[data-theme="dark"] .post-content pre .chroma .ch,
+[data-theme="dark"] .post-content pre .chroma .cm,
+[data-theme="dark"] .post-content pre .chroma .c1,
+[data-theme="dark"] .post-content pre .chroma .cs,
+[data-theme="dark"] .post-content pre .chroma .cp,
+[data-theme="dark"] .post-content pre .chroma .cpf {
+  color: #f1f5f9 !important;
+}
+
+/* Force all text inside code blocks to be light colored */
+.post-content pre,
+.post-content pre * {
+  color: #e2e8f0 !important;
+}
+
+[data-theme="dark"] .post-content pre,
+[data-theme="dark"] .post-content pre * {
+  color: #f1f5f9 !important;
 }
 
 /* Post footer */
@@ -955,6 +1522,10 @@ a:hover {
 .meta-content {
   padding-left: 1rem;
   margin: 0.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
 }
 
 .meta-key {
@@ -973,6 +1544,16 @@ a:hover {
 }
 
 /* Responsive design */
+@media (max-width: 900px) {
+  .navbar-nav-primary {
+    gap: 1rem;
+  }
+  
+  .navbar-actions {
+    gap: 0.5rem;
+  }
+}
+
 @media (max-width: 768px) {
   .navbar-menu {
     display: none;
@@ -981,6 +1562,34 @@ a:hover {
   .mobile-menu-toggle {
     display: flex;
   }
+  
+  .dropdown-content {
+    right: -1rem;
+    left: -1rem;
+    min-width: auto;
+  }
+  
+  .meta-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding-left: 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar .container {
+    padding: 0 0.5rem;
+  }
+  
+  .brand-text {
+    font-size: 1.2rem;
+  }
+  
+  .brand-icon {
+    font-size: 1.2rem;
+  }
+}
   
   .hero-title {
     font-size: 2.5rem;
